@@ -26,6 +26,11 @@ const run = async () => {
     false,
     'published package metadata must not ship the entire memory_api directory because that can sweep in local virtualenvs',
   );
+  assert.equal(
+    fs.existsSync(path.join(repoRoot, 'memory_api', '.venv')),
+    false,
+    'OpenClaw plugin source roots must keep the Memory API virtualenv outside the plugin package boundary',
+  );
 };
 
 export { run };
